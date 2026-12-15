@@ -29,11 +29,13 @@ The pipeline in `scraper.py` is modularized into dedicated parsing and ETL funct
    ```bash
    git clone [https://github.com/fmastrotto/ecommerce-catalog-scraper.git](https://github.com/fmastrotto/ecommerce-catalog-scraper.git)
    cd ecommerce-catalog-scraper
-pip install -r requirements.txt
+   pip install -r requirements.txt
 
 ## Usage
 Run the main Python script:
+```bash
 python scraper.py
+```
 
 The input retrieves and processes data from the website and exports the result into an excel workbook
 
