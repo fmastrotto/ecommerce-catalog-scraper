@@ -49,7 +49,7 @@ def extractBookDetails(urls, headers):
     df = pd.DataFrame(book_details)
     return df
     
-def cleanDataFrame(raw_df):
+def cleanDataFrame(df_raw):
     df_raw['Price'] = df_raw['Price'].astype(float)
     df_raw['Tax'] = df_raw['Tax'].astype(float)
     raw_price = df_raw['Price']
@@ -61,7 +61,7 @@ def cleanDataFrame(raw_df):
     return df_raw
     
 
-def groupDataFrame(raw_df):
+def groupDataFrame(df_raw):
     category_df = df_raw.groupby('Genre').agg({
             'Title' : 'count',
             'Total_Price' : 'mean',
