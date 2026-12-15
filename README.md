@@ -1,36 +1,35 @@
-# Product Catalogue Analysis
-## Project overview
-The project focuses on retrieving data from the books.toscrape.com website and organizing them into an xlsx file using Python, Pandas and BeautifulSoup.
+# Product Catalogue Scraper & ETL Pipeline
 
-## Objectives
-The main objectives of this project are:
-    1. Retrieving data from the website
-    2. Cleaning data
-    3. Organizing data into a clear and easy to read excel file
-    4. Retrieve useful insights such as storage value, book availability and more
-    5. Group and sort data by genre
+## Project Overview
+An end-to-end automated data extraction and ETL pipeline built in Python to scrape multi-page product catalogs from `books.toscrape.com`, normalize and enrich the extracted fields using Pandas, and export a structured multi-sheet Excel report.
 
-## Libraries
-The project uses the following libreries:
-    1. Python - Main programming language
-    2. Pandas - Data manipulation and analysis
-    3. BeautifulSoup - Website data retriever
-    4. OpenPyXL - Excel file generation and management
-    5. Requests - Manages requests to website
-    6. Time - Delays each request to avoid overloading the website
-    7. UrlJoin - Url management
+## Key Features & Engineering Highlights
+- **Persistent HTTP Session (`requests.Session`):** Reuses a single TCP/TLS connection with custom headers and rate-limiting across pagination and product detail pages for faster, polite scraping.
+- **Defensive HTML & Regex Parsing:** Uses `BeautifulSoup4` alongside regular expressions (`re`) and guard clauses to safely extract prices, taxes, star ratings, categories, and stock counts without failing on missing tags or unexpected text formats.
+- **Automated ETL & KPI Aggregation:** Computes tax-inclusive pricing (`Total_Price`) and total inventory valuation (`Storage_Value`), then aggregates metrics by genre (`Book_Count`, `Avg_Total_Price`, `Total_Storage_Value`).
+- **Multi-Sheet Excel Reporting:** Generates a formatted `.xlsx` workbook via `OpenPyXL`.
+
+## Tech Stack
+- **Python 3.10+** (Type hints, `re`, `time`, `urllib.parse`)
+- **Requests** – HTTP connection pooling and error handling
+- **BeautifulSoup4** – HTML DOM navigation and parsing
+- **Pandas** – Data cleaning, feature engineering, and group-by aggregations
+- **OpenPyXL** – Multi-sheet Excel export
 
 ## Project Structure
-The project is divided into the following functions:
-    1. extractUrl - Retrieves the URLs of each book and collects them into a list
-    2. extractBookDetails - Retrieves each book's details
-    3. cleanDataFrame - Converts raw data into usable and easy to read information
-    4. groupDataFrame - Creates a separate dataframe with Total price and storage value for each book genre
-    5. exportDataFrame - Exports the final xlsx file
+The pipeline in `scraper.py` is modularized into dedicated parsing and ETL functions:
+1. **`extract_url`** – Iterates through catalog pages and resolves relative product links via `urljoin`.
+2. **`extract_book_details`** – Scrapes individual product pages using defensive helper functions (`get_table_cell_text`, `parse_float_from_text`, `parse_int_from_text`, `extract_rating`, `extract_genre`).
+3. **`clean_data_frame`** – Calculates `Total_Price` and `Storage_Value` with rounded numeric precision.
+4. **`group_data_frame`** – Produces category-level summary metrics grouped by `Genre`.
+5. **`export_data_frame`** – Sorts products by inventory value and exports the final workbook.
 
-## Installation and setup
-Install dependencies: 
-pip install pandas openpyxl requests beautifulsoup4
+## Installation & Setup
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/fmastrotto/ecommerce-catalog-scraper.git](https://github.com/fmastrotto/ecommerce-catalog-scraper.git)
+   cd ecommerce-catalog-scraper
+pip install -r requirements.txt
 
 ## Usage
 Run the main Python script:
@@ -40,8 +39,8 @@ The input retrieves and processes data from the website and exports the result i
 
 ## Output
 The final output is the file 'Full_Catalogue.xlsx' which containes:
-    1. First_Page: The full dataframe with every book from each page, sorted by storage value in descending order
-    2. Second_Page: Aggregated analytical summary grouped by product genre
+    1. Full_Catalogue: Complete product dataset sorted by Storage_Value in descending order.
+    2. Category_Summary: Aggregated KPI breakdown grouped by product genre.
 
 ## Author
 Developed by Filippo Mastrotto as a Python Data Science Project.
